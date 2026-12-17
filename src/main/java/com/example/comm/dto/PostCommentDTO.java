@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class PostComment {
+public class PostCommentDTO {
 
 	private int commentId;
 	private String commentContent; // 댓글 내용

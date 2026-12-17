@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class Imging {
+public class ImgingDTO {
 
 	private int imgingId;
 	private String imgingImg; // 이미지

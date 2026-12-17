@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class CoummunityDTO {
+public class CommunityDTO {
 	
 	private int coummunityId;
 	private String coummunityLogin; // 아이디
