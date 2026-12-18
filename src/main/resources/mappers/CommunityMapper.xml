@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.example.comm.mapper.CommunityMapper">
+	
+	<!-- 회원가입 -->
+	<insert id="insertCommunity">
+	
+		INSERT INTO COMMUNITY(COMMUNITY_ID, COMMUNITY_LOGIN, COMMUNITY_NAME, COMMUNITY_NICKNAME, 
+								COMMUNITY_PWD, COMMUNITY_EMAIL, COMMUNITY_IMG)
+		VALUES(SEQ_COMMUNITY.NEXTVAL, #{communityLogin}, #{communityName}, 
+				#{community_Nickname}, #{communityPwd}, #{communityEmail}, #{communityImg})
+	
+	</insert>
+	
+	<select id="cunByLogin" resultType="int">
+		SELECT COUNT(*)
+		FROM COMMUNITY
+		WHERE COMMUNITY_LOGIN = #{communityLogin}
+	</select>
+	
+	<!--<select id="cunByNickname" resultType="int">
+		SELECT COUNT(*)
+		FROM COMMUNITY
+		WHERE COMMUNITY_NICKNAME = #{communityNickname}
+	</select>-->
+	
+	<!--<select id="selectByIdAndPwd" resultType="com.example.comm.dto.CommunityDTO">
+		SELECT COMMUNITY_ID,
+				COMMUNITY_LOGIN,
+				COMMUNITY_NAME,
+				COMMUNITY_NICKNAME,
+				COMMUNITY_PWD,
+				COMMUNITY_EMAIL,
+				COMMUNITY_IMG
+		FROM COMMUNITY
+		WHERE COMMUNITY_LOGIN = #{login}
+			AND COMMUNITY_PWD = #{pwd}
+	</select>-->
+	
+</mapper>
+
+
+

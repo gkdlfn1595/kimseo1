@@ -13,6 +13,12 @@ public interface CommunityMapper {
 	//회원 등록
 	void insertCommunity(CommunityDTO CommunityDTO);
 	
+	//회원 아이디 중복확인
+	int cunByLogin(@Param("communityLogin") String communityLogin);
+	
+	//회원 닉네임 중복확인
+//	int cunByNickname(@Param("communityNickname") String communityNickname);
+	
 //	// 회원 수정
 //	void updateCommunity(@Param("communityId") int communityId);
 	

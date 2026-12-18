@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>짤방/이슈 - 게시글 작성</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="member">
+<header class="top"><div class="in">
+  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
+  <nav class="nav">
+    <a href="list.html?c=자유">자유</a><a href="list.html?c=유머">유머</a><a href="list.html?c=이슈">이슈</a>
+    <a class="chk for-member" href="check.html">출석체크</a><a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
+  </nav>
+  <form class="search" action="list.html" method="get" role="search">
+    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어"><button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div class="btns">
+    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
+    <a class="b for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
+  </div>
+</div></header>
+<main class="in wrap">
+  <form class="card w660" action="post/write" method="post" enctype="multipart/form-data">
+    <h1>게시글 작성</h1>
+    <div class="f" style="margin-top:18px"><label for="cat">카테고리 선택</label>
+      <select id="cat" name="categoryId"><option value="1">자유</option><option value="2" selected>유머</option><option value="3">이슈</option></select></div>
+    <div class="f"><label for="ttl">제목 (20자 이내)</label>
+      <input id="ttl" type="text" name="title" maxlength="20" placeholder="제목을 입력하세요 (20자 이내)" required>
+      <p class="msg err" hidden>제목을 입력해 주세요.</p></div>
+    <div class="f"><label for="txt">본문 내용 (4000자 이내)</label>
+      <textarea id="txt" name="content" maxlength="4000" placeholder="내용을 입력하세요. (유머, 짤방, 이슈 등을 자유롭게 작성해 주세요)" required></textarea>
+      <p class="msg err" hidden>내용을 입력해 주세요.</p></div>
+    <div class="f"><label for="img">이미지 / 짤방 첨부 (여러 장 가능)</label>
+      <input id="img" type="file" name="images" accept="image/png,image/jpeg,image/gif" multiple>
+      <p class="hint">JPG, PNG, GIF · 파일당 10MB 이하 · 첫 번째 이미지가 목록 썸네일로 쓰여요.</p></div>
+    <div class="act end"><a class="btn" href="list.html">취소</a><button class="btn pri" type="submit">등록하기</button></div>
+  </form>
+</main>
+</body>
+</html>

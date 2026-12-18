@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>짤방/이슈 - 마이페이지</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="member">
+<header class="top"><div class="in">
+  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
+  <nav class="nav">
+    <a href="list.html?c=자유">자유</a><a href="list.html?c=유머">유머</a><a href="list.html?c=이슈">이슈</a>
+    <a class="chk for-member" href="check.html">출석체크</a><a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
+  </nav>
+  <form class="search" action="list.html" method="get" role="search">
+    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어"><button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div class="btns">
+    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
+    <a class="b cur for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
+  </div>
+</div></header>
+<main class="in wrap">
+  <section class="card w860">
+    <div class="hd2"><h1>마이페이지</h1><a class="btn sm" href="userEdit.html">⚙ 회원정보 수정</a></div>
+    <div class="sum">
+      <div class="pro"><div class="av" aria-hidden="true">👤</div><div><b>작성자1</b><span>ID: user01</span></div></div>
+      <div class="st2 hot2"><span class="k">누적 출석일</span><small>(CCI)</small><span class="n">15일</span></div>
+      <div class="st2"><span class="k">작성 게시글</span><small>(POST)</small><span class="n">12개</span></div>
+      <div class="st2"><span class="k">작성 댓글</span><small>(COMMENT)</small><span class="n">48개</span></div>
+    </div>
+    <div class="tab"><span>내가 쓴 글 (12)</span></div>
+    <h2 style="font-size:18px;margin:18px 0 0">내가 쓴 글</h2>
+    <!-- 서버에서 5개씩 반복 출력 -->
+    <table>
+      <thead><tr><th style="width:110px">카테고리</th><th>제목</th><th style="width:100px">작성일</th><th style="width:72px">조회수</th><th style="width:64px">좋아요</th></tr></thead>
+      <tbody>
+        <tr><td>유머</td><td class="l"><a href="zoom.html?id=1">오늘자 출근길 레전드.jpg</a></td><td>2026.12.04</td><td>2,526</td><td>142</td></tr>
+        <tr><td>이슈</td><td class="l"><a href="zoom.html?id=2">요즘 제일 화제인 예능 요약</a></td><td>2026.12.03</td><td>980</td><td>54</td></tr>
+        <tr><td>유머</td><td class="l"><a href="zoom.html?id=3">커뮤니티하면서 가장 공감되는 짤방.gif</a></td><td>2026.12.01</td><td>2,976</td><td>210</td></tr>
+        <tr><td>자유</td><td class="l"><a href="zoom.html?id=4">주말에 다들 뭐 하세요</a></td><td>2026.11.29</td><td>210</td><td>25</td></tr>
+        <tr><td>유머</td><td class="l"><a href="zoom.html?id=5">편의점 신상 먹어본 후기.jpg</a></td><td>2026.11.27</td><td>640</td><td>48</td></tr>
+      </tbody>
+    </table>
+    <nav class="pg2" aria-label="페이지"><a href="user.html?page=0">‹</a><a class="on" href="user.html?page=1">1</a><a href="user.html?page=2">2</a><a href="user.html?page=3">3</a><a href="user.html?page=2">›</a></nav>
+  </section>
+</main>
+</body>
+</html>

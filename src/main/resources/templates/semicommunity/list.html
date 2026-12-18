@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>짤방/이슈 - 유머 게시판</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="guest">
+<header class="top"><div class="in">
+  <a class="logo" href="list.html"><b>짤방/이슈</b></a>
+  <nav class="nav">
+    <a href="list.html?c=자유">자유</a>
+	<a href="list.html?c=유머">유머</a>
+	<a href="list.html?c=이슈">이슈</a>
+    <a class="chk for-member" href="check.html">출석체크</a>
+	<a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
+  </nav>
+  <form class="search" action="list.html" method="get" role="search">
+    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어">
+	<button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div class="btns">
+    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
+    <a class="b for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
+  </div>
+</div></header>
+<!-- 로그인한 회원 화면은 위 body 의 class="guest" 를 class="member" 로 바꾸면 돼요 -->
+<main class="in">
+  <section class="board">
+    <div class="bh">
+      <div><h1 style="display:inline">유머 게시판</h1><span class="cnt">총 21개</span></div>
+      <nav class="seg" aria-label="정렬"><a class="on" href="list.html?c=유머&amp;sort=like">인기순</a><a href="list.html?c=유머&amp;sort=view">조회수순</a><a href="list.html?c=유머&amp;sort=time">최신순</a></nav>
+    </div>
+    <div class="hd"><span>미리보기</span><span>제목</span><span>작성자</span><span>작성시간</span><span>조회수</span></div>
+
+    <div class="best">
+      <h2>실시간 베스트 TOP 3 <small>(전체 게시판 조회수 상위 3개)</small></h2>
+      <div class="bg">
+        <a class="bc" href="zoom.html?id=1"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 1 · 유머</i></span><span>유머왕김씨</span></div><span class="tt">커뮤니티하면서 가장 공감되는 순간.jpg</span><div class="st"><span><b>👍 좋아요 2,976</b></span><span>👁 조회수 4,210</span></div></a>
+        <a class="bc" href="zoom.html?id=2"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 2 · 이슈</i></span><span>기상캐스터</span></div><span class="tt">오늘의 날씨 레전드.jpg</span><div class="st"><span><b>👍 좋아요 1,850</b></span><span>👁 조회수 3,120</span></div></a>
+        <a class="bc" href="zoom.html?id=3"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 3 · 유머</i></span><span>레트로</span></div><span class="tt">추억의 만화 오프닝곡 모음.mp4</span><div class="st"><span><b>👍 좋아요 1,640</b></span><span>👁 조회수 3,110</span></div></a>
+      </div>
+    </div>
+
+    <!-- 게시글 한 줄 (서버에서 10개씩 반복 출력) -->
+    <div class="rw"><span><a class="th" href="#pv1" style="background:linear-gradient(135deg,hsl(20 55% 30%),hsl(55 60% 46%))">😆<i>+1</i></a></span><span class="ti"><a href="zoom.html?id=1">커뮤니티하면서 가장 공감되는 순간.jpg</a></span><span class="a">유머왕김씨</span><span class="t">40분 전</span><span class="v">4,210</span></div>
+    <div class="rw"><span><a class="th" href="#pv2" style="background:linear-gradient(135deg,hsl(210 55% 30%),hsl(245 60% 46%))">⛅</a></span><span class="ti"><a href="zoom.html?id=2">오늘의 날씨 레전드.jpg</a></span><span class="a">기상캐스터</span><span class="t">1시간 전</span><span class="v">3,120</span></div>
+    <div class="rw"><span><a class="th" href="#pv3" style="background:linear-gradient(135deg,hsl(290 55% 30%),hsl(325 60% 46%))">📺</a></span><span class="ti"><a href="zoom.html?id=3">추억의 만화 오프닝곡 모음.mp4</a></span><span class="a">레트로</span><span class="t">2시간 전</span><span class="v">3,110</span></div>
+    <div class="rw"><span><a class="th" href="#pv4" style="background:linear-gradient(135deg,hsl(0 55% 30%),hsl(35 60% 46%))">🎙️</a></span><span class="ti"><a href="zoom.html?id=4">생방송 중 레전드 방송사고 터진 앵커 ㅋㅋ</a></span><span class="a">방송인</span><span class="t">51분 전</span><span class="v">1,824</span></div>
+    <div class="rw"><span><a class="th" href="#pv5" style="background:linear-gradient(135deg,hsl(40 55% 30%),hsl(75 60% 46%))">🐱<i>+1</i></a></span><span class="ti"><a href="zoom.html?id=5">귀여운 길고양이 보고가라.jpg</a></span><span class="a">냥이집사</span><span class="t">1시간 전</span><span class="v">1,245</span></div>
+    <div class="rw"><span><span class="th tx"><span>📝</span><span>텍스트</span></span></span><span class="ti"><a href="zoom.html?id=7">컴퓨터 재부팅 한 번으로 모든 오류가 해결될 때의 쾌감</a></span><span class="a">개발자K</span><span class="t">11시간 전</span><span class="v">910</span></div>
+
+    <div class="ft">
+      <span class="info">1 - 10 / 총 21개 게시글 (10개씩 보기)</span>
+      <nav class="pg" aria-label="페이지"><a href="list.html?c=유머&amp;page=0">‹</a><a class="on" href="list.html?c=유머&amp;page=1">1</a><a href="list.html?c=유머&amp;page=2">2</a><a href="list.html?c=유머&amp;page=3">3</a><a href="list.html?c=유머&amp;page=2">›</a></nav>
+      <span class="wr for-member"><a class="write" href="create.html">✏️ 글쓰기</a></span>
+    </div>
+  </section>
+</main>
+
+<!-- 이미지 미리보기 팝업: 썸네일을 누르면 #pvN 이 열리고, 바깥 영역이나 닫기를 누르면 #(닫힘) 으로 돌아가요 -->
+<div class="pop" id="pv1"><a class="pop-bg" href="#" aria-label="닫기"></a><div class="pop-box"><div class="pop-h"><span>미리보기</span><a href="#">닫기 ✕</a></div><div class="pop-i" style="background:linear-gradient(135deg,hsl(20 55% 30%),hsl(55 60% 46%))">😆</div><p>바깥 영역을 누르면 닫혀요.</p></div></div>
+<div class="pop" id="pv2"><a class="pop-bg" href="#" aria-label="닫기"></a><div class="pop-box"><div class="pop-h"><span>미리보기</span><a href="#">닫기 ✕</a></div><div class="pop-i" style="background:linear-gradient(135deg,hsl(210 55% 30%),hsl(245 60% 46%))">⛅</div><p>바깥 영역을 누르면 닫혀요.</p></div></div>
+<div class="pop" id="pv3"><a class="pop-bg" href="#" aria-label="닫기"></a><div class="pop-box"><div class="pop-h"><span>미리보기</span><a href="#">닫기 ✕</a></div><div class="pop-i" style="background:linear-gradient(135deg,hsl(290 55% 30%),hsl(325 60% 46%))">📺</div><p>바깥 영역을 누르면 닫혀요.</p></div></div>
+<div class="pop" id="pv4"><a class="pop-bg" href="#" aria-label="닫기"></a><div class="pop-box"><div class="pop-h"><span>미리보기</span><a href="#">닫기 ✕</a></div><div class="pop-i" style="background:linear-gradient(135deg,hsl(0 55% 30%),hsl(35 60% 46%))">🎙️</div><p>바깥 영역을 누르면 닫혀요.</p></div></div>
+<div class="pop" id="pv5"><a class="pop-bg" href="#" aria-label="닫기"></a><div class="pop-box"><div class="pop-h"><span>미리보기</span><a href="#">닫기 ✕</a></div><div class="pop-i" style="background:linear-gradient(135deg,hsl(40 55% 30%),hsl(75 60% 46%))">🐱</div><p>바깥 영역을 누르면 닫혀요.</p></div></div>
+</body>
+</html>

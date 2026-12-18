@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>짤방/이슈 - 게시글 상세</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="member">
+<header class="top"><div class="in">
+  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
+  <nav class="nav">
+    <a href="list.html?c=자유">자유</a><a href="list.html?c=유머">유머</a><a href="list.html?c=이슈">이슈</a>
+    <a class="chk for-member" href="check.html">출석체크</a><a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
+  </nav>
+  <form class="search" action="list.html" method="get" role="search">
+    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어"><button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div class="btns">
+    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
+    <a class="b for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
+  </div>
+</div></header>
+<!-- 비회원 화면은 위 body 의 class="member" 를 class="guest" 로 바꾸면 돼요 -->
+<main class="in">
+  <article class="card w860 flush" style="margin-top:26px;margin-bottom:40px">
+    <div class="ph">
+      <h1>오늘자 출근길 레전드.jpg</h1>
+      <div class="pm">
+        <div class="mt"><span>작성자 <b>가사탐</b></span><span>작성일 <b>2026-12-03 14:20</b></span><span>조회수 <b>2,526</b></span></div>
+        <!-- 내 글이면 수정/삭제 활성화, 남의 글이면 disabled 를 붙여주세요 (비회원은 숨김) -->
+        <div class="for-member">
+          <a class="btn sm" href="update.html?id=1">수정</a>
+          <form class="inl" action="post/delete" method="post"><input type="hidden" name="postId" value="1"><button class="btn sm" type="submit">삭제</button></form>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="img" role="img" aria-label="출근길 사진">🏙️</div>
+      <p>오늘 아침 출근하는데</p>
+      <p>오늘 아침 출근하는데 지하철역 앞에서 진짜 신기한 광경을 봤습니다ㅋㅋㅋ 다들 바빠 죽겠는데 저러고 계시더라구요.</p>
+    </div>
+
+    <!-- 좋아요/싫어요: 하나만 선택, 선택된 쪽에 class="on" 을 붙여주세요 -->
+    <form class="rxw for-member" action="vote" method="post">
+      <input type="hidden" name="postId" value="1">
+      <button class="rb on" type="submit" name="voteType" value="LIKE">좋아요 👍 108</button><button class="rb" type="submit" name="voteType" value="DISLIKE">싫어요 👎 3</button>
+      <p class="hint">좋아요·싫어요 중 하나만 선택 가능하며, 반대 버튼 클릭 시 자동 전환됩니다.</p>
+    </form>
+    <div class="rxw for-guest">
+      <span class="rb">좋아요 👍 108</span><span class="rb">싫어요 👎 3</span>
+      <p class="hint">🔒 비회원은 좋아요/싫어요를 선택할 수 없습니다.</p>
+    </div>
+
+    <section class="cs">
+      <div class="ch"><h2>댓글 <span>12개</span></h2><small class="for-member">작성자: 작성자1</small><small class="for-guest">🔒 비회원은 로그인 필요</small></div>
+      <form class="cf for-member" action="comment/write" method="post">
+        <input type="hidden" name="postId" value="1"><input type="text" name="content" maxlength="200" placeholder="댓글을 입력하세요..." required><button class="btn pri" type="submit">등록</button>
+      </form>
+      <div class="cf for-guest"><input type="text" placeholder="🔒 댓글을 작성하려면 로그인이 필요합니다." disabled><button class="btn" type="button" disabled>등록</button></div>
+
+      <!-- 댓글 한 줄 (서버에서 반복 출력). 내 댓글만 수정/삭제 활성화, 남의 댓글은 disabled, 비회원은 숨김 -->
+      <div class="cm"><div><div class="w"><b>작성자1</b><i class="me">본인</i> · 5분 전</div><div>진짜 개웃기네 ㅋㅋㅋㅋㅋㅋ 아침부터 배꼽 잡았네요</div></div>
+        <div class="for-member"><a class="btn sm" href="zoom.html?id=1&amp;editComment=1">수정</a>
+          <form class="inl" action="comment/delete" method="post"><input type="hidden" name="commentId" value="1"><button class="btn sm" type="submit">삭제</button></form></div></div>
+      <div class="cm"><div><div class="w"><b>작성자2</b> · 10분 전</div><div>이게 왜 진짜임? ㅋㅋㅋ 레전드 인정합니다</div></div>
+        <div class="for-member"><button class="btn sm" type="button" disabled>수정</button> <button class="btn sm" type="button" disabled>삭제</button></div></div>
+      <div class="cm"><div><div class="w"><b>지하철러</b> · 15분 전</div><div>저도 어제 비슷한 거 봤어요 ㅋㅋ</div></div>
+        <div class="for-member"><button class="btn sm" type="button" disabled>수정</button> <button class="btn sm" type="button" disabled>삭제</button></div></div>
+    </section>
+    <div class="back"><a class="btn" href="list.html">목록으로</a></div>
+  </article>
+</main>
+</body>
+</html>
