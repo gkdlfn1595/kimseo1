@@ -12,7 +12,8 @@
 		INSERT INTO COMMUNITY(COMMUNITY_ID, COMMUNITY_LOGIN, COMMUNITY_NAME, COMMUNITY_NICKNAME, 
 								COMMUNITY_PWD, COMMUNITY_EMAIL, COMMUNITY_IMG)
 		VALUES(SEQ_COMMUNITY.NEXTVAL, #{communityLogin}, #{communityName}, 
-				#{community_Nickname}, #{communityPwd}, #{communityEmail}, #{communityImg})
+				#{communityNickname}, #{communityPwd}, #{communityEmail}, #{communityImg})
+		
 	
 	</insert>
 	
@@ -22,13 +23,15 @@
 		WHERE COMMUNITY_LOGIN = #{communityLogin}
 	</select>
 	
-	<!--<select id="cunByNickname" resultType="int">
+	
+	
+	<select id="cunByNickname" resultType="int">
 		SELECT COUNT(*)
 		FROM COMMUNITY
 		WHERE COMMUNITY_NICKNAME = #{communityNickname}
-	</select>-->
+	</select>
 	
-	<!--<select id="selectByIdAndPwd" resultType="com.example.comm.dto.CommunityDTO">
+	<select id="selectByIdAndPwd" resultType="com.example.comm.dto.CommunityDTO">
 		SELECT COMMUNITY_ID,
 				COMMUNITY_LOGIN,
 				COMMUNITY_NAME,
@@ -39,7 +42,7 @@
 		FROM COMMUNITY
 		WHERE COMMUNITY_LOGIN = #{login}
 			AND COMMUNITY_PWD = #{pwd}
-	</select>-->
+	</select>
 	
 </mapper>
 

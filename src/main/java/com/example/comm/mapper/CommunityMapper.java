@@ -17,9 +17,13 @@ public interface CommunityMapper {
 	int cunByLogin(@Param("communityLogin") String communityLogin);
 	
 	//회원 닉네임 중복확인
-//	int cunByNickname(@Param("communityNickname") String communityNickname);
+	int cunByNickname(@Param("communityNickname") String communityNickname);
 	
-//	// 회원 수정
+	//로그인
+	CommunityDTO selectByIdAndPwd(@Param("login") String login,
+									@Param("pwd") String pwd);
+	
+//	//회원 수정
 //	void updateCommunity(@Param("communityId") int communityId);
 	
 	

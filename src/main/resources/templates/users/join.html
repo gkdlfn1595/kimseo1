@@ -17,8 +17,10 @@
     <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어"><button type="submit" aria-label="검색">🔍</button>
   </form>
   <div class="btns">
-    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
-    <a class="b for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
+    <a class="b nv for-guest" href="login.html">로그인</a>
+	<a class="b for-guest" href="join.html">회원가입</a>
+    <a class="b for-member" href="user.html">마이페이지</a>
+	<a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
   </div>
 </div></header>
 <main class="in wrap">
@@ -38,35 +40,44 @@
       </div>
     </div>
 
-    <div class="row"><label for="id">아이디</label>
+    <div class="row"><label for="communityLogin">아이디</label>
       <div>
         <div class="line">
-			<input id="id" type="text" name="communityLogin" placeholder="아이디를 입력하세요" required>
-			<button class="btn dup" type="submit" formactio="joinn" formnovalidate>중복 확인</button></div>
+			<input id="communityLogin" type="text" name="communityLogin" placeholder="아이디를 입력하세요" required>
+			<button class="btn dup" type="submit" formaction="/community/join/check-id" formnovalidate>중복 확인</button>
+		</div>
         <!-- 서버 결과 문구 (필요한 것만 hidden 제거) -->
-        <p th:if="${msgOK}" class="msg ok" th:text="${msgOk}">사용 가능한 아이디입니다.</p>
+        <p th:if="${msgOk}" class="msg ok" th:text="${msgOk}">사용 가능한 아이디입니다.</p>
 		<p th:if="${errMsg}" class="msg err" th:text="${errMsg}">중복된 아이디입니다</p>
       </div></div>
 
-    <div class="row"><label for="pw">비밀번호</label><div>
-		<input id="pw" type="password" name="communityPwd" placeholder="비밀번호를 입력하세요" required></div></div>
+    <div class="row"><label for="communityPwd">비밀번호</label><div>
+		<input id="communityPwd" type="password" name="communityPwd" placeholder="비밀번호를 입력하세요" required></div></div>
     <div class="row"><label for="pw2">비밀번호 확인</label>
-      <div><input id="pw2" type="password" name="pw2" placeholder="비밀번호를 다시 입력하세요" required>
-        <p class="msg err" hidden>비밀번호를 다시 확인해주세요.</p></div></div>
+      <div><input id="pwdCkeck" type="password" name="pw2" placeholder="비밀번호를 다시 입력하세요" required>
+        <p th:if="${errPwd}" class="msg err" th:text="${errPwd}">비밀번호를 다시 확인해주세요.</p></div></div>
+		
+	<div class="row">
+		<label for="uname">이름</label>
+		<div>
+			<input id="uname" type="text" name="communityName" placeholder="이름을 입력하세요" required>
+		</div>
+	</div>
 
-    <div class="row"><label for="nick">닉네임</label>
+    <div class="row"><label for="communityNickname">닉네임</label>
       <div>
         <div class="line">
-			<input id="nick" type="text" name="communityNickname" maxlength="10" minlength="2" placeholder="닉네임을 입력하세요 (한글/영문 2~10자)" required>
-			<button class="btn dup" type="submit" formaction="join/check-nick" formnovalidate>중복 확인</button></div>
-        <p class="msg ok" hidden>사용 가능한 닉네임입니다.</p><p class="msg err" hidden>중복된 닉네임입니다.</p>
+			<input id="communityNickname" type="text" name="communityNickname" maxlength="10" minlength="2" placeholder="닉네임을 입력하세요 (한글/영문 2~10자)" required>
+			<button class="btn dup" type="submit" formaction="/community/join/check-nick" formnovalidate>중복 확인</button></div>
+        <p th:if="${nameOk}" class="msg ok" th:text="${nameOk}">사용 가능한 닉네임입니다.</p>
+		<p th:if="${errName}" class="msg err" th:text="${errName}">중복된 닉네임입니다.</p>
       </div></div>
 
     <div class="row">
 		<label for="email">이메일</label><div>
 			<input id="email" type="email" name="communityEmail" placeholder="이메일 주소를 입력하세요 (예: user@example.com)" required></div></div>
 
-    <p class="fm err" hidden>아이디, 비밀번호를 작성해주세요.</p>
+    <p th:if="${err}" class="fm err" th:text="${err}">아이디 비밀번호를 확인해주세요.</p>
     <div class="act"><a class="btn" href="list.html">취소</a><button class="btn pri" type="submit">작성하기</button></div>
   </form>
 </main>

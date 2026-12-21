@@ -10,16 +10,23 @@ import com.example.comm.mapper.CommunityMapper;
 public class CommunityService {
 
 	@Autowired
-	CommunityMapper communirtyMapper;
+	CommunityMapper communityMapper;
 //	회원 등록
 	public void join(CommunityDTO dto) {
-		communirtyMapper.insertCommunity(dto);
+		communityMapper.insertCommunity(dto);
 	}
 	// 아이디 중복확인
-	public boolean isLogin(String communityLogin) {
-		return communirtyMapper.cunByLogin(communityLogin) > 0;
+	public boolean LoginId(String communityLogin) {
+		return communityMapper.cunByLogin(communityLogin) > 0;
+	}
+	// 닉네임 중복확인
+	public boolean Nickname(String communityNickname) {
+		return communityMapper.cunByNickname(communityNickname) > 0;
 	}
 	
-	
+	// 로그인
+	public CommunityDTO login(String login, String pwd) {
+		return communityMapper.selectByIdAndPwd(login,pwd);
+	}
 	
 }
