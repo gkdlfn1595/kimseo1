@@ -6,38 +6,37 @@
 <title>짤방/이슈 - 유머 게시판</title>
 <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body class="guest">
-<header class="top"><div class="in">
-  <a class="logo" href="list.html"><b>짤방/이슈</b></a>
-  <nav class="nav">
-    <a href="list.html?c=자유">자유</a>
-	<a href="list.html?c=유머">유머</a>
-	<a href="list.html?c=이슈">이슈</a>
-    <a class="chk for-member" href="check.html">출석체크</a>
-	<a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
-  </nav>
-  <form class="search" action="list.html" method="get" role="search">
-    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어">
-	<button type="submit" aria-label="검색">🔍</button>
-  </form>
-  <div class="btns">
-    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
-    <a class="b for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
-  </div>
-</div></header>
+<!-- 로그인 상태면 member, 아니면 guest → style.css 의 .for-member / .for-guest 가 본문에서도 맞게 보이고 숨겨진다 -->
+<body th:class="${session.loginMember != null} ? 'member' : 'guest'">
+<!-- 공통 헤더 : templates/fragments/layout.html 의 header fragment -->
+<header th:replace="~{fragments/layout :: header}"></header>
 <!-- 로그인한 회원 화면은 위 body 의 class="guest" 를 class="member" 로 바꾸면 돼요 -->
 <main class="in">
   <section class="board">
     <div class="bh">
-      <div><h1 style="display:inline">유머 게시판</h1><span class="cnt">총 21개</span></div>
-      <nav class="seg" aria-label="정렬"><a class="on" href="list.html?c=유머&amp;sort=like">인기순</a><a href="list.html?c=유머&amp;sort=view">조회수순</a><a href="list.html?c=유머&amp;sort=time">최신순</a></nav>
+      <div>
+		<h1 style="display:inline">유머 게시판</h1>
+		<span class="cnt">총 21개</span>
+	</div>
+      <nav class="seg" aria-label="정렬">
+		<a class="on" href="list.html?c=유머&amp;sort=like">인기순</a>
+		<a href="list.html?c=유머&amp;sort=view">조회수순</a>
+		<a href="list.html?c=유머&amp;sort=time">최신순</a>
+	</nav>
     </div>
-    <div class="hd"><span>미리보기</span><span>제목</span><span>작성자</span><span>작성시간</span><span>조회수</span></div>
+    <div class="hd">
+		<span>미리보기</span>
+		<span>제목</span>
+		<span>작성자</span>
+		<span>작성시간</span>
+		<span>조회수</span>
+	</div>
 
     <div class="best">
       <h2>실시간 베스트 TOP 3 <small>(전체 게시판 조회수 상위 3개)</small></h2>
       <div class="bg">
-        <a class="bc" href="zoom.html?id=1"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 1 · 유머</i></span><span>유머왕김씨</span></div><span class="tt">커뮤니티하면서 가장 공감되는 순간.jpg</span><div class="st"><span><b>👍 좋아요 2,976</b></span><span>👁 조회수 4,210</span></div></a>
+        <a class="bc" href="zoom.html?id=1">
+			<div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 1 · 유머</i></span><span>유머왕김씨</span></div><span class="tt">커뮤니티하면서 가장 공감되는 순간.jpg</span><div class="st"><span><b>👍 좋아요 2,976</b></span><span>👁 조회수 4,210</span></div></a>
         <a class="bc" href="zoom.html?id=2"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 2 · 이슈</i></span><span>기상캐스터</span></div><span class="tt">오늘의 날씨 레전드.jpg</span><div class="st"><span><b>👍 좋아요 1,850</b></span><span>👁 조회수 3,120</span></div></a>
         <a class="bc" href="zoom.html?id=3"><div class="l1"><span><i class="hot">HOT</i><i class="tg">TOP 3 · 유머</i></span><span>레트로</span></div><span class="tt">추억의 만화 오프닝곡 모음.mp4</span><div class="st"><span><b>👍 좋아요 1,640</b></span><span>👁 조회수 3,110</span></div></a>
       </div>
@@ -53,8 +52,14 @@
 
     <div class="ft">
       <span class="info">1 - 10 / 총 21개 게시글 (10개씩 보기)</span>
-      <nav class="pg" aria-label="페이지"><a href="list.html?c=유머&amp;page=0">‹</a><a class="on" href="list.html?c=유머&amp;page=1">1</a><a href="list.html?c=유머&amp;page=2">2</a><a href="list.html?c=유머&amp;page=3">3</a><a href="list.html?c=유머&amp;page=2">›</a></nav>
-      <span class="wr for-member"><a class="write" href="create.html">✏️ 글쓰기</a></span>
+      <nav class="pg" aria-label="페이지">
+		<a href="list.html?c=유머&amp;page=0">‹</a>
+		<a class="on" href="list.html?c=유머&amp;page=1">1</a>
+		<a href="list.html?c=유머&amp;page=2">2</a>
+		<a href="list.html?c=유머&amp;page=3">3</a>
+		<a href="list.html?c=유머&amp;page=2">›</a>
+	</nav>
+      <span class="wr for-member"><a class="write" th:href="@{/post/create}">✏️ 글쓰기</a></span>
     </div>
   </section>
 </main>

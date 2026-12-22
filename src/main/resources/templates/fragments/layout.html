@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ===== 상단 헤더 (로고 + 카테고리 + 검색 + 버튼) ===== -->
+
+<!--
+	th:fragment="header" - 이 태그에 이름을 붙여 다른 HTML 에서 불러다 쓸 수 있게 한다
+	다른 파일에서 사용 : <header th:replace="~{fragments/layout :: header}"></header>
+	 => fragments 폴더의 layout.html 의 header 가 그 자리에 통째로 들어간다
+
+	마이페이지 버튼 강조(cur) : 마이페이지(user.html)에서만
+	  <header th:replace="~{fragments/layout :: header(page='mypage')}"></header>
+	  처럼 page 값을 넘겨 준다 → 다른 페이지는 page 가 없으므로(null) 강조되지 않는다
+
+	로그인 여부 : CommunityController 의 로그인에서 session.setAttribute("loginMember", ...) 로 넣은 값
+	  session.loginMember != null → 로그인 상태
+-->
+<header class="top" th:fragment="header"><div class="in">
+  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
+  <nav class="nav">
+    <a href="list.html?c=자유">자유</a>
+	<a href="list.html?c=유머">유머</a>
+	<a href="list.html?c=이슈">이슈</a>
+	<!-- 출석체크 : 로그인 상태면 출석체크 페이지로, 비로그인 상태면 로그인 페이지로 -->
+	<a class="chk" href="check.html" th:if="${session.loginMember != null}">출석체크</a>
+	<a class="chk" th:href="@{/community/login}" th:unless="${session.loginMember != null}">출석체크 🔒</a>
+  </nav>
+  <form class="search" action="list.html" method="get" role="search">
+    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어">
+	<button type="submit" aria-label="검색">🔍</button>
+  </form>
+  <div class="btns">
+	<!-- 로그인 상태일 때 : 마이페이지 / 로그아웃 / 글쓰기 -->
+	<th:block th:if="${session.loginMember != null}">
+		<!-- th:classappend : page 가 'mypage' 일 때만 cur(현재 페이지 강조) 클래스를 덧붙인다 -->
+		<a class="b" href="user.html" th:classappend="${page == 'mypage'} ? 'cur'">마이페이지</a>
+		<a class="b" th:href="@{/community/logout}">로그아웃</a>
+		<a class="b or" href="create.html">글쓰기</a>
+	</th:block>
+	<!-- 비로그인 상태일 때 : 로그인 / 회원가입 -->
+	<!-- th:unless : 조건에 만족하지 않은 경우 실행 -->
+	<th:block th:unless="${session.loginMember != null}">
+		<a class="b nv" th:href="@{/community/login}">로그인</a>
+		<a class="b" th:href="@{/community/join}">회원가입</a>
+	</th:block>
+  </div>
+</div></header>
+
+</body>
+</html>

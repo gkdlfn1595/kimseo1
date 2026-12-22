@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<mapper namespace="com.example.comm.mapper.PostMapper">
+
+<select id="selelctAll" resultType="com.example.comm.dto.PostDTO">
+	SELECT POST_ID,
+			POST_TITLE,
+			POST_CONTENT,
+			POST_VIEW,
+			POST_DATE
+	FROM POST
+	JOIN POST ON POST_ID = POST_ID
+	
+	<where>
+	<if test="keywrod !== null and keyword != ''">
+		(POST_TITLE LIEK '%' #{keyword} '%' OR POST_CONTENT '%' #{keyword} '%'
+		AND COMMUNITY_LOGIN '%' #{keyword} '%')
+	</if>
+	</where>
+</select>
+
+<!-- 조회수 -->
+
+<update id="updateHit">
+	UPDATE POST
+	SET POST_VIEW = POST_VIEW + 1
+	WHERE POST_ID = #{postId}
+</update>
+
+<!-- 게시글 폼 -->
+
+<select id="insertPost">
+	INSERT INTO POST(POST_ID, POST_TITLE, POST_CONTENT, COMMUNITY_ID)
+		VALUES(SEQ_POST.NEXTVAL, #{psotTitle}, #{postContent}, #{communityId})
+</select>
+
+</mapper>
+

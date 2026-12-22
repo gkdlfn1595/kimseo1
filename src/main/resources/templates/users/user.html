@@ -6,21 +6,10 @@
 <title>짤방/이슈 - 마이페이지</title>
 <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body class="member">
-<header class="top"><div class="in">
-  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
-  <nav class="nav">
-    <a href="list.html?c=자유">자유</a><a href="list.html?c=유머">유머</a><a href="list.html?c=이슈">이슈</a>
-    <a class="chk for-member" href="check.html">출석체크</a><a class="chk for-guest" href="login.html?need=login">출석체크 🔒</a>
-  </nav>
-  <form class="search" action="list.html" method="get" role="search">
-    <input type="search" name="q" placeholder="제목, 내용, 작성자" aria-label="검색어"><button type="submit" aria-label="검색">🔍</button>
-  </form>
-  <div class="btns">
-    <a class="b nv for-guest" href="login.html">로그인</a><a class="b for-guest" href="join.html">회원가입</a>
-    <a class="b cur for-member" href="user.html">마이페이지</a><a class="b for-member" href="login.html">로그아웃</a><a class="b or for-member" href="create.html">글쓰기</a>
-  </div>
-</div></header>
+<!-- 로그인 상태면 member, 아니면 guest → style.css 의 .for-member / .for-guest 가 본문에서도 맞게 보이고 숨겨진다 -->
+<body th:class="${session.loginMember != null} ? 'member' : 'guest'">
+<!-- 공통 헤더 : templates/fragments/layout.html 의 header fragment -->
+<header th:replace="~{fragments/layout :: header(page='mypage')}"></header>
 <main class="in wrap">
   <section class="card w860">
     <div class="hd2"><h1>마이페이지</h1><a class="btn sm" href="userEdit.html">⚙ 회원정보 수정</a></div>

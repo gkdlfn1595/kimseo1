@@ -6,13 +6,18 @@
 
 <mapper namespace="com.example.comm.mapper.CommunityMapper">
 	
-	<!-- 회원가입 -->
+	<!--
+		회원가입
+		COMMUNITY_IMG : 폴더에 저장한 프로필 이미지 이름 (UUID.확장자)
+		                이미지를 고르지 않으면 null 이 들어오므로 jdbcType=VARCHAR 를 지정해 둔다
+		                (오라클은 null 의 타입을 모르면 "부적합한 열 유형: 1111" 오류가 날 수 있다)
+	-->
 	<insert id="insertCommunity">
-	
-		INSERT INTO COMMUNITY(COMMUNITY_ID, COMMUNITY_LOGIN, COMMUNITY_NAME, COMMUNITY_NICKNAME, 
+
+		INSERT INTO COMMUNITY(COMMUNITY_ID, COMMUNITY_LOGIN, COMMUNITY_NAME, COMMUNITY_NICKNAME,
 								COMMUNITY_PWD, COMMUNITY_EMAIL, COMMUNITY_IMG)
-		VALUES(SEQ_COMMUNITY.NEXTVAL, #{communityLogin}, #{communityName}, 
-				#{communityNickname}, #{communityPwd}, #{communityEmail}, #{communityImg})
+		VALUES(SEQ_COMMUNITY.NEXTVAL, #{communityLogin}, #{communityName},
+				#{communityNickname}, #{communityPwd}, #{communityEmail}, #{communityImg, jdbcType=VARCHAR})
 		
 	
 	</insert>
