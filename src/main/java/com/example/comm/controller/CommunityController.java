@@ -140,7 +140,7 @@ public class CommunityController {
 		// 3) 로그인 성공
 		// 세션 key "loginMember" : fragments/layout.html 의 헤더가 ${session.loginMember} 로 로그인 여부를 확인한다
 		session.setAttribute("loginMember", communityLogin);
-		return "semicommunity/list";
+		return "redirect:/post/list";
 	}
 
 	// ────────────────────────────────────────────────

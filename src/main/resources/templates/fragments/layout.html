@@ -17,7 +17,7 @@
 	  session.loginMember != null → 로그인 상태
 -->
 <header class="top" th:fragment="header"><div class="in">
-  <a class="logo" href="list.html"><small>Humor &amp; Issue</small><b>짤방/이슈</b></a>
+  <a class="logo" th:href="@{/}"><b>짤방/이슈</b></a>
   <nav class="nav">
     <a href="list.html?c=자유">자유</a>
 	<a href="list.html?c=유머">유머</a>
@@ -36,7 +36,7 @@
 		<!-- th:classappend : page 가 'mypage' 일 때만 cur(현재 페이지 강조) 클래스를 덧붙인다 -->
 		<a class="b" href="user.html" th:classappend="${page == 'mypage'} ? 'cur'">마이페이지</a>
 		<a class="b" th:href="@{/community/logout}">로그아웃</a>
-		<a class="b or" href="create.html">글쓰기</a>
+		<a class="b or" th:href="@{/post/create}">글쓰기</a>
 	</th:block>
 	<!-- 비로그인 상태일 때 : 로그인 / 회원가입 -->
 	<!-- th:unless : 조건에 만족하지 않은 경우 실행 -->

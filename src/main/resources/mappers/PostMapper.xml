@@ -4,24 +4,49 @@
     "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
     
 <mapper namespace="com.example.comm.mapper.PostMapper">
-
-<select id="selelctAll" resultType="com.example.comm.dto.PostDTO">
-	SELECT POST_ID,
-			POST_TITLE,
-			POST_CONTENT,
-			POST_VIEW,
-			POST_DATE
-	FROM POST
-	JOIN POST ON POST_ID = POST_ID
+<!-- 게시글 목록 -->
+<select id="selectAll" resultType="com.example.comm.dto.PostDTO">
+	SELECT P.POST_ID,
+			P.POST_TITLE,
+			P.POST_CONTENT,
+			P.POST_VIEW,
+			P.POST_DATE,
+			P.COMMUNITY_ID,
+			P.CATEGORY_ID,
+			C.COMMUNITY_NICKNAME,
+			G.CATEGORY_NAME
+	FROM POST P
+	JOIN COMMUNITY C ON P.COMMUNITY_ID = C.COMMUNITY_ID
+	JOIN CATEGORY G ON P.CATEGORY_ID = G.CATEGORY_ID
 	
 	<where>
-	<if test="keywrod !== null and keyword != ''">
-		(POST_TITLE LIEK '%' #{keyword} '%' OR POST_CONTENT '%' #{keyword} '%'
-		AND COMMUNITY_LOGIN '%' #{keyword} '%')
+	<if test="keyword != null and keyword != ''">
+		(P.POST_TITLE LIKE '%' || #{keyword} || '%' OR P.POST_CONTENT LIKE '%' || #{keyword} || '%'
+		OR C.COMMUNITY_NICKNAME LIKE '%' || #{keyword} || '%')
+	</if>
+	</where>
+</select>
+<!-- 게시글 전체 개수 -->
+<select id="selectCount" resultType="int">
+	SELECT COUNT(*)
+	FROM POST P JOIN COMMUNITY C
+	ON P.COMMUNITY_ID = C.COMMUNITY_ID
+	<where>
+	<if test="keyword != null and keyword != ''">
+		(P.POST_TITLE LIKE '%' || #{keyword} || '%'
+         OR P.POST_CONTENT LIKE '%' || #{keyword} || '%'
+         OR C.COMMUNITY_NICKNAME LIKE '%' || #{keyword} || '%')
 	</if>
 	</where>
 </select>
 
+<!-- 카테고리 -->
+<select id="selectCategoryList" resultType="com.example.comm.dto.CategoryDTO">
+	SELECT CATEGORY_ID,
+			CATEGORY_NAME
+	FROM CATEGORY
+	ORDER BY CATEGORY_ID
+</select>
 <!-- 조회수 -->
 
 <update id="updateHit">
@@ -32,10 +57,10 @@
 
 <!-- 게시글 폼 -->
 
-<select id="insertPost">
-	INSERT INTO POST(POST_ID, POST_TITLE, POST_CONTENT, COMMUNITY_ID)
-		VALUES(SEQ_POST.NEXTVAL, #{psotTitle}, #{postContent}, #{communityId})
-</select>
+<insert id="insertPost">
+	INSERT INTO POST(POST_ID, POST_TITLE, POST_CONTENT, COMMUNITY_ID, CATEGORY_ID)
+		VALUES(SEQ_POST.NEXTVAL, #{postTitle}, #{postContent}, #{communityId}, #{categoryId})
+</insert>
 
 </mapper>
 
