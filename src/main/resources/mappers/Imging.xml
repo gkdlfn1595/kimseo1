@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.example.comm.mapper.ImgingMapper">
+<!-- 게시글 이미지 전체 조회 -->
+<select id="selectImgingId" resultType="com.example.comm.dto.ImgingDTO">
+	SELECT IMGING_ID, IMGING_IMG, IMGING_SAVE, IMGING_ORDER, POST_ID
+	FROM IMGING
+	WHERE POST_ID = #{postId}
+	ORDER BY IMGING_ORDER
+</select>
+<!-- 이미지 가져오기 -->
+<select id="selectImgId" resultType="com.example.comm.dto.ImgingDTO">
+	SELECT IGMING_ID, IMGING_IMG, IMGING_SAVE, IMGING_ORDER, POST_ID
+	FROM IMGING
+	WHERE IMGING_ID = #{imgingId}
+</select>
+<!-- 이미지 개수 -->
+<select id="countImgingId" resultType="int">
+	SELECT COUNT(*)
+	FROM IMGING
+	WHERE POST_ID = #{postId}
+</select>
+<!-- 마지막 순서 -->
+<select id="selectByImgingId" resultType="int">
+	SELECT NVL(MAX(IMGING_ORDER), 0)
+	FROM IMGING
+	WHERE IMGING_ID = #{imgingId}
+</select>
+<!-- 이미지 등록 -->
+<insert id="insertImg" parameterType="com.example.comm.dto.ImgingDTO">
+	INSERT INTO IMGING(IMGING_ID, IMGING_IMG, IMGING_SAVE, IMGING_ORDER, POST_ID)
+	VALUES(SEQ_IMGING.NEXTVAL, #{imgingImg}, #{imgingSave}, #{imgingOrder}, #{postId})
+</insert>
+
+
+</mapper>

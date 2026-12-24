@@ -17,7 +17,7 @@ public interface ImgingMapper {
 	ImgingDTO selectImgId(@Param("imgId") int imgId);
 	
 	// 게시글 이미지 개수
-	int countImgingId(@Param("imgingId") int imgingId);
+	List<ImgingDTO> countImgingId(@Param("imgingId") int imgingId);
 	
 	// 이미지 없으면 0
 	int selectByImgingId(@Param("imgingId") int imgingId);
